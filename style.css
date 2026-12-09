@@ -74,12 +74,14 @@ dialog h1 { margin: 0 36px 18px 0; font-size: 23px }
   .spaces nav a, .nav-projects { padding: 5px 7px }
   .brand span { display: none }
   .desk-main { grid-template-columns: minmax(0, 1fr); background: linear-gradient(#111418da,#151619 80%), url(assets/desk.webp) center / cover }
-  .desk-scene { width: min(122vw, 640px) }
+  .desk-scene { width: min(113vw, 640px) }
   .desk-note { padding: 16px 12px 7px; flex-direction: column; gap: 0; text-align: center }
   .object-links { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 12px }
   .object-links a, .object-links button { font: 12px ui-monospace,monospace; background: transparent; text-decoration: none; border: 1px solid #9b7b5c; padding: 8px }
   .album { left: 12px }
+  .gallery-controls { bottom: 34px }
   .gallery-controls button, .gallery-controls label { padding: 7px 5px; font-size: 11px }
+  #gesture { padding: 0 14px; margin-bottom: 5px; line-height: 13px }
   .viewer { padding: 44px 8px 10px }
   .viewer img { max-width: 90vw }
   .previous, .next { top: 8px }
