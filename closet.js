@@ -1,75 +1,208 @@
-const board = document.querySelector(".board");
-const prints = board.querySelector(".prints");
-const controls = document.querySelector(".controls");
+const canvas = document.querySelector(".canvas");
+const world = document.querySelector(".world");
 const viewer = document.querySelector(".viewer");
-let scale = 1;
-let x = 0;
-let y = 0;
-let drag;
+const listening = document.querySelector(".listening");
+const layout = document.querySelector("#layout");
+const series = document.querySelector("#series");
+const data = JSON.parse(document.querySelector("#scene-data").textContent);
+const cards = new Map([...world.children].map(link => [link.dataset.frame, link]));
+const pointers = new Map();
+let visible = [];
+let bounds = [0, 0, 1, 1];
+let view = { x: 0, y: 0, scale: 1 };
+let dragged = false;
+let origin = null;
+let index = 0;
 
-function apply() {
-  const capX = Math.max(0, (prints.offsetWidth * scale - board.clientWidth) / 2) + 50;
-  const capY = Math.max(0, (prints.offsetHeight * scale - board.clientHeight) / 2) + 50;
-  x = Math.max(-capX, Math.min(x, capX));
-  y = Math.max(-capY, Math.min(y, capY));
-  prints.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+function render() {
+  world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.scale})`;
 }
 
-function zoom(delta) {
-  scale = Math.min(2.5, Math.max(0.7, scale + delta));
-  apply();
+function zoom(factor, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) {
+  const scale = Math.min(3.4, Math.max(.14, view.scale * factor));
+  const ratio = scale / view.scale;
+  view = { x: x - (x - view.x) * ratio, y: y - (y - view.y) * ratio, scale };
+  render();
 }
 
-board.classList.add("interactive");
-controls.hidden = false;
-controls.querySelector("[data-zoom=in]").onclick = () => zoom(0.2);
-controls.querySelector("[data-zoom=out]").onclick = () => zoom(-0.2);
-controls.querySelector("[data-reset]").onclick = () => {
-  x = y = 0;
-  scale = 1;
-  apply();
-};
-board.addEventListener("pointerdown", event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x, y, moved: false };
+function fit() {
+  const [left, top, right, bottom] = bounds;
+  const width = right - left;
+  const height = bottom - top;
+  const scale = Math.min(1.35, (canvas.clientWidth - 34) / width, (canvas.clientHeight - 142) / height);
+  view = {
+    x: (canvas.clientWidth - width * scale) / 2 - left * scale,
+    y: 44 + (canvas.clientHeight - 133 - height * scale) / 2 - top * scale,
+    scale,
+  };
+  render();
+}
+
+function collections() {
+  return [...new Set(data.prints.map(photo => photo.series))];
+}
+
+function updateSeries() {
+  const previous = series.value;
+  series.replaceChildren(new Option("All photographs", ""), ...collections().map(group => new Option(group, group)));
+  series.value = collections().includes(previous) ? previous : "";
+}
+
+function arrange() {
+  visible = data.prints.filter(photo => !series.value || photo.series === series.value);
+  const tracks = [0, 0, 0];
+  bounds = [Infinity, Infinity, -Infinity, -Infinity];
+  canvas.style.setProperty("--paper", data.theme);
+  for (const photo of data.prints) {
+    const card = cards.get(photo.frame);
+    card.hidden = !visible.includes(photo);
+    if (card.hidden) continue;
+
+    let { x, y, size, angle } = photo;
+    if (layout.value === "masonry") {
+      const column = tracks.indexOf(Math.min(...tracks));
+      size = 300;
+      x = column * 329;
+      y = tracks[column];
+      angle = 0;
+      tracks[column] += size * photo.height / photo.width + 53;
+    }
+    if (layout.value === "stacks") {
+      const column = collections().indexOf(photo.series);
+      const row = tracks[column] ?? 0;
+      tracks[column] = row + 1;
+      size = 220;
+      x = column * 330 + row * 15;
+      y = row * 115;
+      angle = row % 2 ? 4 : -3;
+    }
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+    card.style.width = `${size}px`;
+    card.style.setProperty("--angle", `${angle}deg`);
+    bounds = [
+      Math.min(bounds[0], x - 10),
+      Math.min(bounds[1], y - 10),
+      Math.max(bounds[2], x + size + 10),
+      Math.max(bounds[3], y + size * photo.height / photo.width + 34),
+    ];
+  }
+  fit();
+}
+
+function show(nextIndex) {
+  index = (nextIndex + visible.length) % visible.length;
+  const photo = visible[index];
+  const link = cards.get(photo.frame);
+  const img = viewer.querySelector("img");
+  img.src = link.href;
+  img.alt = photo.alt;
+  viewer.querySelector("#print-title").textContent = `${photo.title} · ${index + 1} / ${visible.length}`;
+  if (!viewer.open) viewer.showModal();
+}
+
+function point(event) {
+  return { x: event.clientX, y: event.clientY };
+}
+
+function midpoint() {
+  const [a, b] = pointers.values();
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+}
+
+canvas.addEventListener("pointerdown", event => {
+  if (event.button !== 0) return;
+  if (!pointers.size) { dragged = false; origin = point(event); }
+  pointers.set(event.pointerId, point(event));
 });
-board.addEventListener("pointermove", event => {
-  if (!drag || drag.id !== event.pointerId) return;
-  const dx = event.clientX - drag.startX;
-  const dy = event.clientY - drag.startY;
-  if (!drag.moved && Math.hypot(dx, dy) < 7) return;
-  if (!drag.moved) board.setPointerCapture(drag.id);
-  drag.moved = true;
-  board.classList.add("moving");
-  x = drag.x + dx;
-  y = drag.y + dy;
-  apply();
+
+canvas.addEventListener("pointermove", event => {
+  const previous = pointers.get(event.pointerId);
+  if (!previous) return;
+  const current = point(event);
+  const before = pointers.size === 2 ? midpoint() : null;
+  pointers.set(event.pointerId, current);
+  if (!dragged && !before && Math.hypot(current.x - origin.x, current.y - origin.y) < 5) return;
+  dragged = true;
+  if (!canvas.hasPointerCapture(event.pointerId)) canvas.setPointerCapture(event.pointerId);
+  canvas.classList.add("dragging");
+  if (before && before.distance > 0) {
+    const now = midpoint();
+    view.x += now.x - before.x;
+    view.y += now.y - before.y;
+    const rect = canvas.getBoundingClientRect();
+    zoom(now.distance / before.distance, now.x - rect.left, now.y - rect.top);
+  } else {
+    view.x += current.x - previous.x;
+    view.y += current.y - previous.y;
+    render();
+  }
 });
+
 for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
   window.addEventListener(type, event => {
-    if (!drag || event.pointerId !== drag.id) return;
-    drag = undefined;
-    board.classList.remove("moving");
+    pointers.delete(event.pointerId);
+    if (!pointers.size) canvas.classList.remove("dragging");
   });
 }
-board.addEventListener("keydown", event => {
-  if (event.target !== board) return;
-  const changes = {ArrowLeft: [36, 0], ArrowRight: [-36, 0], ArrowUp: [0, 36], ArrowDown: [0, -36]};
-  if (!changes[event.key]) return;
+canvas.addEventListener("click", event => {
+  const card = event.target.closest(".print");
+  if (!card || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
-  const [dx, dy] = changes[event.key];
-  x += dx;
-  y += dy;
-  apply();
+  if (!dragged || event.detail === 0) show(visible.findIndex(photo => photo.frame === card.dataset.frame));
 });
-prints.addEventListener("click", event => {
-  const tile = event.target.closest(".print");
-  if (!tile || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+canvas.addEventListener("wheel", event => {
   event.preventDefault();
-  const picture = viewer.querySelector("img");
-  picture.alt = tile.querySelector("img").alt;
-  picture.src = tile.href;
-  viewer.querySelector("p").textContent = tile.dataset.title;
-  viewer.showModal();
+  const rect = canvas.getBoundingClientRect();
+  zoom(Math.exp(-Math.max(-150, Math.min(150, event.deltaY)) * .002), event.clientX - rect.left, event.clientY - rect.top);
+}, { passive: false });
+canvas.addEventListener("keydown", event => {
+  const moves = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] };
+  if (moves[event.key]) {
+    event.preventDefault();
+    view.x += moves[event.key][0];
+    view.y += moves[event.key][1];
+    render();
+  }
+  if (event.key === "+" || event.key === "=") zoom(1.22);
+  if (event.key === "-") zoom(1 / 1.22);
+  if (event.key === "0") fit();
 });
-window.addEventListener("resize", apply);
+
+document.querySelector("[data-zoom=in]").onclick = () => zoom(1.22);
+document.querySelector("[data-zoom=out]").onclick = () => zoom(1 / 1.22);
+document.querySelector("[data-reset]").onclick = fit;
+layout.onchange = arrange;
+series.onchange = arrange;
+addEventListener("resize", fit);
+viewer.querySelector(".previous").onclick = () => show(index - 1);
+viewer.querySelector(".next").onclick = () => show(index + 1);
+viewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") show(index - 1);
+  if (event.key === "ArrowRight") show(index + 1);
+});
+document.querySelector("[data-listening]").onclick = () => listening.showModal();
+function openListening() {
+  if (location.hash === "#listening" && !listening.open) listening.showModal();
+}
+addEventListener("hashchange", openListening);
+listening.addEventListener("close", () => {
+  if (location.hash === "#listening") history.replaceState(null, "", location.pathname + location.search);
+});
+
+if (window.parent !== window && ["localhost", "127.0.0.1"].includes(location.hostname)) {
+  addEventListener("message", event => {
+    if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== "scene-preview") return;
+    const scene = event.data.scene;
+    data.theme = scene.theme;
+    for (const photo of data.prints) Object.assign(photo, scene.prints[photo.frame]);
+    updateSeries();
+    arrange();
+  });
+}
+
+updateSeries();
+arrange();
+if (canvas.clientWidth < 650) zoom(1.85, canvas.clientWidth * .43, canvas.clientHeight * .47);
+openListening();
+

@@ -1,0 +1,11 @@
+Koreyoshi / Han Che
+
+Desk interaction reference: Zoha Qamar, Pixel Art Desk
+https://github.com/zohaq11/portfolio
+
+Canvas and setup reference: Kostis Kounadis, Canvas Portfolio Template
+https://github.com/kostis-kounadis/canvas-portfolio-website-template
+
+The public site uses independently written code and its own media.
+Photographs: Han Che. Desk illustration: generated for this site with OpenAI ImageGen.
+Last Train: original site instrumental.

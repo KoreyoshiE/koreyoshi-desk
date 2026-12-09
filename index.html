@@ -3,32 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Han Che’s personal desk and film photography collection.">
+<meta name="description" content="Han Che’s pixel-art desk and film photography archive.">
 <title>My Desk · Koreyoshi</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="desk">
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="index.html"><span aria-hidden="true">✳</span> KOREYOSHI</a>
+<header class="spaces">
+<a class="brand" href="index.html">Koreyoshi<span> / Han Che</span></a>
 <nav aria-label="Spaces"><a aria-current="page" href="index.html">My Desk</a><a href="closet/">My Closet</a></nav>
-<a class="external" href="https://github.com/KoreyoshiE">GitHub ↗</a></header>
+<button class="nav-projects" data-open="projects">Projects ↗</button>
+</header>
 
 <main id="main" class="desk-main">
-<section class="welcome"><h1>My Desk<span>.</span></h1>
-<p>Hi, I’m Han Che. I’m a data science student drawn to film photography, anime and motorsport.</p>
-<div class="welcome-links"><a class="primary" href="closet/">Explore My Closet <span aria-hidden="true">↗</span></a><a href="#projects">My projects ↓</a></div>
-</section>
-<figure class="desk-scene">
-<img src="assets/desk.webp" width="1536" height="1024" alt="Pixel art of a lamp-lit desk with a CRT monitor, film camera, headphones and a model robot by the window" fetchpriority="high">
-<a class="spot monitor" href="#projects" aria-label="Monitor: projects"><span>Projects</span></a>
-<a class="spot camera" href="closet/" aria-label="Camera: film gallery"><span>Film gallery</span></a>
-<a class="spot headphones" href="closet/#listening" aria-label="Headphones: listening corner"><span>Listening</span></a>
-<button class="spot model" type="button" aria-label="Model shelf" data-model><span>Models</span></button>
+<figure class="desk-scene" aria-label="Interactive pixel-art work desk">
+<img src="assets/desk.webp" width="1536" height="1024" alt="A lamp-lit desk with a CRT monitor, film camera, headphones and a model robot by the window" fetchpriority="high">
+<button class="object monitor" data-open="projects" aria-label="Monitor, GitHub projects"><span>Projects</span></button>
+<a class="object camera" href="closet/" aria-label="Film camera, photography"><span>Photography</span></a>
+<a class="object headphones" href="closet/#listening" aria-label="Headphones, listening"><span>Listening</span></a>
+<button class="object model" data-open="model" aria-label="Robot, model shelf"><span>Model shelf</span></button>
 </figure>
-<section class="projects" id="projects"><h2>On the monitor</h2><ul><li><a href="https://github.com/KoreyoshiE/shanghai-ozone-ml">Shanghai ozone research ↗</a><p>Weather patterns and machine learning for surface ozone.</p></li><li><a href="https://github.com/KoreyoshiE/wdcgg-data-pipeline">WDCGG data pipeline ↗</a><p>Data collection, quality control and analysis for long-term observations.</p></li><li><a href="https://github.com/KoreyoshiE/FSAE-2026-Steering-System">Formula Racing steering wheel ↗</a><p>Steering-wheel design work for XJTLU Formula Racing.</p></li></ul></section>
-<dialog aria-labelledby="model-title" id="model"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="model-title">The model shelf</h2><p>I build Gundam models and collect 1:64 cars. Barbatos is a favourite.</p></dialog>
+<div class="desk-note"><p>Hi, I’m Han Che. I study data science and shoot film.</p><span>Explore the objects on my desk.</span></div>
+<nav class="object-links" aria-label="Desk objects"><button data-open="projects">Monitor</button><a href="closet/">Camera</a><a href="closet/#listening">Headphones</a><button data-open="model">Robot</button></nav>
+<dialog id="projects" aria-labelledby="projects-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h1 id="projects-title">On the monitor</h1><ul class="project-list"><li><a href="https://github.com/KoreyoshiE/shanghai-ozone-ml">Shanghai ozone research ↗</a><p>Weather patterns and machine learning for surface ozone.</p></li><li><a href="https://github.com/KoreyoshiE/wdcgg-data-pipeline">WDCGG data pipeline ↗</a><p>Data collection, quality control and analysis for long-term observations.</p></li><li><a href="https://github.com/KoreyoshiE/FSAE-2026-Steering-System">Formula Racing steering wheel ↗</a><p>Steering-wheel design work for XJTLU Formula Racing.</p></li></ul><a href="https://github.com/KoreyoshiE">GitHub profile ↗</a></dialog>
+<dialog id="model" aria-labelledby="model-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h1 id="model-title">The model shelf</h1><p>I build Gundam models and collect 1:64 cars. Barbatos is a favourite.</p></dialog>
 </main>
-<footer><span>HAN CHE <span aria-hidden="true">/</span> KOREYOSHI</span><a href="https://github.com/KoreyoshiE">GitHub ↗</a></footer>
 <script type="module" src="desk.js"></script>
 </body></html>
