@@ -12,7 +12,11 @@ let bounds = [0, 0, 1, 1];
 let view = { x: 0, y: 0, scale: 1 };
 let dragged = false;
 let origin = null;
+let moving = null;
+let owner = false;
+let layer = 0;
 let index = 0;
+const embedded = window.parent !== window && ["localhost", "127.0.0.1"].includes(location.hostname);
 
 function render() {
   world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.scale})`;
@@ -48,7 +52,7 @@ function updateSeries() {
   series.value = collections().includes(previous) ? previous : "";
 }
 
-function arrange() {
+function arrange(reset = true) {
   visible = data.prints.filter(photo => !series.value || photo.series === series.value);
   const tracks = [0, 0, 0];
   bounds = [Infinity, Infinity, -Infinity, -Infinity];
@@ -87,7 +91,7 @@ function arrange() {
       Math.max(bounds[3], y + size * photo.height / photo.width + 34),
     ];
   }
-  fit();
+  if (reset) fit();
 }
 
 function show(nextIndex) {
@@ -112,9 +116,19 @@ function midpoint() {
 
 canvas.addEventListener("pointerdown", event => {
   if (event.button !== 0) return;
-  if (!pointers.size) { dragged = false; origin = point(event); }
+  if (!pointers.size) {
+    dragged = false;
+    origin = point(event);
+    const card = event.target.closest(".print");
+    moving = card && layout.value === "canvas" && !event.shiftKey
+      ? { card, frame: card.dataset.frame, x: parseFloat(card.style.left), y: parseFloat(card.style.top) }
+      : null;
+  } else {
+    moving = null;
+  }
   pointers.set(event.pointerId, point(event));
 });
+canvas.addEventListener("dragstart", event => event.preventDefault());
 
 canvas.addEventListener("pointermove", event => {
   const previous = pointers.get(event.pointerId);
@@ -127,14 +141,23 @@ canvas.addEventListener("pointermove", event => {
   if (!canvas.hasPointerCapture(event.pointerId)) canvas.setPointerCapture(event.pointerId);
   canvas.classList.add("dragging");
   if (before && before.distance > 0) {
+    canvas.dataset.panning = "true";
     const now = midpoint();
     view.x += now.x - before.x;
     view.y += now.y - before.y;
     const rect = canvas.getBoundingClientRect();
     zoom(now.distance / before.distance, now.x - rect.left, now.y - rect.top);
+  } else if (moving) {
+    const x = moving.x + (current.x - origin.x) / view.scale;
+    const y = moving.y + (current.y - origin.y) / view.scale;
+    moving.card.style.left = `${x}px`;
+    moving.card.style.top = `${y}px`;
+    moving.card.style.zIndex = String(layer + 1);
   } else {
-    view.x += current.x - previous.x;
-    view.y += current.y - previous.y;
+    const prior = canvas.dataset.panning ? previous : origin;
+    canvas.dataset.panning = "true";
+    view.x += current.x - prior.x;
+    view.y += current.y - prior.y;
     render();
   }
 });
@@ -142,14 +165,32 @@ canvas.addEventListener("pointermove", event => {
 for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
   window.addEventListener(type, event => {
     pointers.delete(event.pointerId);
-    if (!pointers.size) canvas.classList.remove("dragging");
+    if (!pointers.size) {
+      canvas.classList.remove("dragging");
+      delete canvas.dataset.panning;
+      if (moving && dragged) {
+        layer += 1;
+        const x = Math.round(parseFloat(moving.card.style.left));
+        const y = Math.round(parseFloat(moving.card.style.top));
+        const photo = data.prints.find(photo => photo.frame === moving.frame);
+        Object.assign(photo, {x, y});
+        arrange(false);
+        if (owner) parent.postMessage({type:"scene-move", frame:moving.frame, x, y}, location.origin);
+      }
+      moving = null;
+    }
   });
 }
 canvas.addEventListener("click", event => {
   const card = event.target.closest(".print");
   if (!card || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
-  if (!dragged || event.detail === 0) show(visible.findIndex(photo => photo.frame === card.dataset.frame));
+  if (dragged && event.detail !== 0) return;
+  if (owner && layout.value === "canvas") {
+    parent.postMessage({type:"scene-select", frame:card.dataset.frame}, location.origin);
+  } else {
+    show(visible.findIndex(photo => photo.frame === card.dataset.frame));
+  }
 });
 canvas.addEventListener("wheel", event => {
   event.preventDefault();
@@ -190,14 +231,25 @@ listening.addEventListener("close", () => {
   if (location.hash === "#listening") history.replaceState(null, "", location.pathname + location.search);
 });
 
-if (window.parent !== window && ["localhost", "127.0.0.1"].includes(location.hostname)) {
+if (embedded) {
   addEventListener("message", event => {
     if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== "scene-preview") return;
     const scene = event.data.scene;
+    owner = true;
+    canvas.dataset.owner = "true";
     data.theme = scene.theme;
-    for (const photo of data.prints) Object.assign(photo, scene.prints[photo.frame]);
+    for (const photo of data.prints) {
+      Object.assign(photo, scene.prints[photo.frame]);
+      const entry = event.data.photos?.find(item => item[0] === photo.frame);
+      if (entry) {
+        [, photo.title, photo.alt] = entry;
+        const card = cards.get(photo.frame);
+        card.querySelector("img").alt = photo.alt;
+        card.querySelector("span").textContent = photo.title;
+      }
+    }
     updateSeries();
-    arrange();
+    arrange(false);
   });
 }
 

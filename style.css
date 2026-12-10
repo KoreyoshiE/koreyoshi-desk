@@ -50,6 +50,8 @@ dialog h1 { margin: 0 36px 18px 0; font-size: 23px }
 .print img { display: block; width: 100%; height: auto; pointer-events: none; box-shadow: 0 7px 14px #201c1542; border: 1px solid #4d492f36 }
 .print span { margin-top: 5px; display: inline-block; padding: 2px 5px; background: #f4f3e9; font-size: 11px }
 .print:hover, .print:focus-visible { z-index: 1 }
+.canvas[data-owner] .print { cursor: grab }
+.canvas[data-owner].dragging .print { cursor: grabbing }
 .print:hover img, .print:focus-visible img { box-shadow: 0 9px 21px #201c1577; }
 .print[hidden] { display: none }
 .album { position: absolute; top: 15px; left: 24px; display: grid; pointer-events: none; font-size: 12px }
