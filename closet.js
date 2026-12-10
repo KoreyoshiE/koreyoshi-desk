@@ -275,7 +275,15 @@ document.querySelector("[data-zoom=out]").onclick = () => zoom(1 / 1.22);
 document.querySelector("[data-reset]").onclick = fit;
 layout.onchange = arrange;
 series.onchange = arrange;
-addEventListener("resize", fit);
+let lastSize = { width: canvas.clientWidth, height: canvas.clientHeight };
+addEventListener("resize", () => {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  view.x += (width - lastSize.width) / 2;
+  view.y += (height - lastSize.height) / 2;
+  lastSize = { width, height };
+  render();
+});
 viewer.querySelector(".previous").onclick = () => show(index - 1);
 viewer.querySelector(".next").onclick = () => show(index + 1);
 viewer.addEventListener("keydown", event => {
@@ -306,6 +314,18 @@ if (embedded) {
         const card = cards.get(photo.frame);
         card.querySelector("img").alt = photo.alt;
         card.querySelector("span").textContent = photo.title;
+      }
+    }
+    if (event.data.photos) {
+      const byFrame = new Map(data.prints.map(photo => [photo.frame, photo]));
+      const ordered = event.data.photos.map(([id]) => byFrame.get(id)).filter(Boolean);
+      if (ordered.length === data.prints.length && ordered.some((photo, i) => photo !== data.prints[i])) {
+        data.prints = ordered;
+        for (const photo of ordered) {
+          const card = cards.get(photo.frame);
+          card.style.zIndex = "";
+          world.append(card);
+        }
       }
     }
     updateSeries();
