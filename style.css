@@ -44,6 +44,27 @@ dialog h1 { margin: 0 36px 18px 0; font-size: 23px }
 .project-list { list-style: none; padding: 0; margin: 0 0 22px }
 .project-list li { padding: 12px 0; border-top: 1px solid #665546 }
 .project-list p { margin: 3px 0 0 }
+.project-list small { display: block; margin-top: 4px; color: #decbbb }
+.project-list .demo-link { display: inline-block; margin-top: 5px; font-size: .85rem }
+.repo-controls { display: flex; align-items: end; gap: 12px; flex-wrap: wrap }
+.repo-controls label { display: grid; gap: 4px; font-size: .8rem }
+.repo-controls input, .repo-controls select { box-sizing: border-box; max-width: 100%; font: inherit; padding: 7px }
+#project-count { font-size: .84rem }
+.monitor::after { content: ""; position: absolute; left: 23%; top: 34%; width: 5%; height: 2%; background: #a8cebd; box-shadow: 0 0 5px #bfffd8; animation: crt-cursor 2.8s steps(1) infinite; pointer-events: none }
+@keyframes crt-cursor { 0%, 66% { opacity: .75 } 67%, 100% { opacity: 0 } }
+.record-sleeve { width: min(100%, 330px); height: 96px; margin-bottom: 14px; overflow: hidden; position: relative; background: linear-gradient(125deg, #263c3b, #366064 49%, #d2a979) }
+.record-sleeve i { position: absolute; top: -31px; left: 32%; width: 154px; height: 154px; border-radius: 50%; background: radial-gradient(circle, #1f2926 0 5%, #d6b37a 6% 25%, transparent 26%), repeating-radial-gradient(circle, #292d2b 0 3px, #3a3f3c 4px 5px); box-shadow: 0 0 16px #12191694 }
+.record-sleeve i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 0deg 90deg, #fbe2ba30 126deg, transparent 160deg 270deg, #fbe2ba25 308deg, transparent 339deg) }
+.playing .record-sleeve i { animation: record-turn 6s linear infinite }
+@keyframes record-turn { to { transform: rotate(360deg) } }
+.record-controls { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap }
+.listening button, .listening select { padding: 5px 8px; font: inherit }
+.listening iframe { width: min(70vw, 390px); aspect-ratio: 16 / 9; display: block; border: 0 }
+.listening #record-source { margin-top: 8px; display: inline-block }
+.listening #record-source[hidden] { display: none }
+@media (prefers-reduced-motion: reduce) {
+  .monitor::after, .playing .record-sleeve i { animation: none }
+}
 .closet { color: #25251e; background: #e6e6db; font-family: ui-monospace, monospace; font-size: 13px; overflow: hidden }
 .closet .spaces { background: #f4f3e9; border-bottom: 1px solid #25251e }
 .closet-main { height: calc(100svh - 58px); position: relative; isolation: isolate }
@@ -90,6 +111,8 @@ dialog h1 { margin: 0 36px 18px 0; font-size: 23px }
   .album { left: 12px }
   .gallery-controls { bottom: 34px }
   .gallery-controls button, .gallery-controls label { padding: 7px 5px; font-size: 11px }
+  .gallery-controls select { max-width: min(23vw, 103px) }
+  .listening select { max-width: 100% }
   #gesture { padding: 0 14px; margin-bottom: 5px; line-height: 13px }
   .viewer { padding: 44px 8px 10px }
   .viewer img { max-width: 90vw }

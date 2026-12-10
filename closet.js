@@ -96,12 +96,18 @@ function collections() {
 
 function updateSeries() {
   const previous = series.value;
-  series.replaceChildren(new Option("All photographs", ""), ...collections().map(group => new Option(group, group)));
-  series.value = collections().includes(previous) ? previous : "";
+  series.replaceChildren(new Option("First look", "showcase"), new Option("All photographs", ""),
+    ...collections().map(group => new Option(group, group)));
+  series.value = [...series.options].some(option => option.value === previous) ? previous : "showcase";
 }
 
 function arrange(reset = true) {
-  visible = data.prints.filter(photo => !series.value || photo.series === series.value);
+  visible = data.prints.filter(photo => {
+    if (series.value === "showcase") return !photo.frame.startsWith("field-") && !photo.frame.startsWith("stock-");
+    return !series.value || photo.series === series.value;
+  });
+  const active = new Set(visible.map(photo => photo.frame));
+  const groups = [...new Set(visible.map(photo => photo.series))];
   gesture.textContent = gridActive()
     ? "Drag to explore · Scroll or pinch to zoom · Enter opens the centred photo"
     : "Drag the background to explore · Move a print in Canvas · Scroll or pinch to zoom";
@@ -112,7 +118,7 @@ function arrange(reset = true) {
   canvas.style.setProperty("--paper", data.theme);
   for (const photo of data.prints) {
     const card = cards.get(photo.frame);
-    card.hidden = gridActive() || !visible.includes(photo);
+    card.hidden = gridActive() || !active.has(photo.frame);
     if (card.hidden) continue;
 
     let { x, y, size, angle } = photo;
@@ -125,7 +131,7 @@ function arrange(reset = true) {
       tracks[column] += size * photo.height / photo.width + 53;
     }
     if (layout.value === "stacks") {
-      const column = collections().indexOf(photo.series);
+      const column = groups.indexOf(photo.series);
       const row = tracks[column] ?? 0;
       tracks[column] = row + 1;
       size = 220;
@@ -155,7 +161,7 @@ function show(nextIndex) {
   const img = viewer.querySelector("img");
   img.src = link.href;
   img.alt = photo.alt;
-  viewer.querySelector("#print-title").textContent = `${photo.title} · ${index + 1} / ${visible.length}`;
+  viewer.querySelector("#print-title").textContent = [photo.title, photo.camera, `${index + 1} / ${visible.length}`].filter(Boolean).join(" · ");
   if (!viewer.open) viewer.showModal();
 }
 
@@ -291,6 +297,57 @@ viewer.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") show(index + 1);
 });
 document.querySelector("[data-listening]").onclick = () => listening.showModal();
+const playlist = JSON.parse(document.querySelector("#listening-data").textContent);
+const recordPicker = listening.querySelector("#record");
+const audio = listening.querySelector("audio");
+const sourceLink = listening.querySelector("#record-source");
+const frameBox = listening.querySelector("#record-preview");
+const photoLink = listening.querySelector("#record-series");
+const musicKey = "closet-listening";
+let record = 0;
+try { record = Number(sessionStorage.getItem(musicKey)) || 0; } catch {}
+recordPicker.replaceChildren(...playlist.map((track, i) => new Option(track.title + " / " + track.artist, i)));
+
+function pickRecord(next) {
+  record = ((next % playlist.length) + playlist.length) % playlist.length;
+  const track = playlist[record];
+  recordPicker.value = String(record);
+  try { sessionStorage.setItem(musicKey, String(record)); } catch {}
+  listening.querySelector("#record-title").textContent = [track.artist, track.album].filter(Boolean).join(" · ");
+  photoLink.hidden = !collections().includes(track.series);
+  audio.hidden = !track.audio;
+  if (!track.audio) audio.pause();
+  frameBox.replaceChildren();
+  const url = track.video ? `https://www.youtube.com/watch?v=${track.video}` : track.url;
+  sourceLink.hidden = !url;
+  sourceLink.href = url || "#";
+  sourceLink.textContent = track.video ? "Watch on the artist’s channel ↗" : "Official release ↗";
+  if (track.video) {
+    const play = document.createElement("button");
+    play.textContent = "Load official player";
+    play.onclick = () => {
+      const player = document.createElement("iframe");
+      player.title = track.title + " · Official music video";
+      player.allow = "encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      player.src = `https://www.youtube-nocookie.com/embed/${track.video}`;
+      frameBox.replaceChildren(player);
+    };
+    frameBox.append(play);
+  }
+}
+audio.addEventListener("playing", () => listening.classList.add("playing"));
+for (const event of ["pause", "ended"]) audio.addEventListener(event, () => listening.classList.remove("playing"));
+recordPicker.onchange = () => pickRecord(Number(recordPicker.value));
+for (const button of listening.querySelectorAll("[data-record-step]")) {
+  button.onclick = () => pickRecord(record + Number(button.dataset.recordStep));
+}
+photoLink.onclick = () => {
+  series.value = playlist[record].series;
+  arrange();
+  listening.close();
+};
+pickRecord(record);
 function openListening() {
   if (location.hash === "#listening" && !listening.open) listening.showModal();
 }
