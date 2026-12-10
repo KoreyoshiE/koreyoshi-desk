@@ -54,6 +54,9 @@ dialog h1 { margin: 0 36px 18px 0; font-size: 23px }
 .canvas[data-owner].dragging .print { cursor: grabbing }
 .print:hover img, .print:focus-visible img { box-shadow: 0 9px 21px #201c1577; }
 .print[hidden] { display: none }
+.grid-print { width: 350px; height: 303px; padding: 12px; border-radius: 8px; background: #f4f3e9; }
+.grid-print img { box-shadow: none; border: 0; height: 245px; object-fit: contain; }
+.grid-print:hover img { box-shadow: none; }
 .album { position: absolute; top: 15px; left: 24px; display: grid; pointer-events: none; font-size: 12px }
 .album strong { font-size: 15px }
 .gallery-controls { position: absolute; left: 50%; bottom: 23px; transform: translateX(-50%); display: flex; align-items: stretch; background: #f4f3e9; box-shadow: 0 2px 9px #25251e27; border: 1px solid #25251e; white-space: nowrap }

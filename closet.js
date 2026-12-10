@@ -4,9 +4,17 @@ const viewer = document.querySelector(".viewer");
 const listening = document.querySelector(".listening");
 const layout = document.querySelector("#layout");
 const series = document.querySelector("#series");
+const gesture = document.querySelector("#gesture");
 const data = JSON.parse(document.querySelector("#scene-data").textContent);
 const cards = new Map([...world.children].map(link => [link.dataset.frame, link]));
 const pointers = new Map();
+const gridTiles = new Map();
+const pitch = { x: 365, y: 318 };
+const gridActive = () => layout.value === "grid";
+const gridIndex = (column, row) => {
+  const slot = column + row * (Math.floor(Math.sqrt(visible.length)) + 1);
+  return ((slot % visible.length) + visible.length) % visible.length;
+};
 let visible = [];
 let bounds = [0, 0, 1, 1];
 let view = { x: 0, y: 0, scale: 1 };
@@ -20,16 +28,56 @@ const embedded = window.parent !== window && ["localhost", "127.0.0.1"].includes
 
 function render() {
   world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.scale})`;
+  if (gridActive()) renderGrid();
+}
+
+function renderGrid() {
+  if (!visible.length) return;
+  const startX = Math.floor(-view.x / (pitch.x * view.scale)) - 1;
+  const startY = Math.floor(-view.y / (pitch.y * view.scale)) - 1;
+  const endX = Math.ceil((canvas.clientWidth - view.x) / (pitch.x * view.scale));
+  const endY = Math.ceil((canvas.clientHeight - view.y) / (pitch.y * view.scale));
+  const retained = new Set();
+  for (let row = startY; row <= endY; row++) {
+    for (let column = startX; column <= endX; column++) {
+      const key = `${column},${row}`;
+      retained.add(key);
+      if (gridTiles.has(key)) continue;
+      const photo = visible[gridIndex(column, row)];
+      const tile = cards.get(photo.frame).cloneNode(true);
+      tile.hidden = false;
+      tile.tabIndex = -1;
+      tile.classList.add("grid-print");
+      tile.style.cssText = `left:${column * pitch.x}px;top:${row * pitch.y}px`;
+      gridTiles.set(key, tile);
+      world.append(tile);
+    }
+  }
+  for (const [key, tile] of gridTiles) {
+    if (retained.has(key)) continue;
+    tile.remove();
+    gridTiles.delete(key);
+  }
 }
 
 function zoom(factor, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) {
-  const scale = Math.min(3.4, Math.max(.14, view.scale * factor));
+  const scale = Math.min(3.4, Math.max(gridActive() ? .5 : .14, view.scale * factor));
   const ratio = scale / view.scale;
   view = { x: x - (x - view.x) * ratio, y: y - (y - view.y) * ratio, scale };
   render();
 }
 
 function fit() {
+  if (gridActive()) {
+    const scale = canvas.clientWidth < 650 ? .78 : 1.15;
+    view = {
+      scale,
+      x: (canvas.clientWidth - (pitch.x - 15) * scale) / 2,
+      y: (canvas.clientHeight - (pitch.y - 15) * scale) / 2,
+    };
+    render();
+    return;
+  }
   const [left, top, right, bottom] = bounds;
   const width = right - left;
   const height = bottom - top;
@@ -54,12 +102,17 @@ function updateSeries() {
 
 function arrange(reset = true) {
   visible = data.prints.filter(photo => !series.value || photo.series === series.value);
+  gesture.textContent = gridActive()
+    ? "Drag to explore · Scroll or pinch to zoom · Enter opens the centred photo"
+    : "Drag the background to explore · Move a print in Canvas · Scroll or pinch to zoom";
+  for (const tile of gridTiles.values()) tile.remove();
+  gridTiles.clear();
   const tracks = [0, 0, 0];
   bounds = [Infinity, Infinity, -Infinity, -Infinity];
   canvas.style.setProperty("--paper", data.theme);
   for (const photo of data.prints) {
     const card = cards.get(photo.frame);
-    card.hidden = !visible.includes(photo);
+    card.hidden = gridActive() || !visible.includes(photo);
     if (card.hidden) continue;
 
     let { x, y, size, angle } = photo;
@@ -92,6 +145,7 @@ function arrange(reset = true) {
     ];
   }
   if (reset) fit();
+  else if (gridActive()) renderGrid();
 }
 
 function show(nextIndex) {
@@ -198,6 +252,12 @@ canvas.addEventListener("wheel", event => {
   zoom(Math.exp(-Math.max(-150, Math.min(150, event.deltaY)) * .002), event.clientX - rect.left, event.clientY - rect.top);
 }, { passive: false });
 canvas.addEventListener("keydown", event => {
+  if (gridActive() && event.key === "Enter" && visible.length) {
+    event.preventDefault();
+    const column = Math.floor((canvas.clientWidth / 2 - view.x) / (pitch.x * view.scale));
+    const row = Math.floor((canvas.clientHeight / 2 - view.y) / (pitch.y * view.scale));
+    show(gridIndex(column, row));
+  }
   const moves = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] };
   if (moves[event.key]) {
     event.preventDefault();
