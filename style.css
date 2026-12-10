@@ -25,6 +25,10 @@ button { cursor: pointer }
 .object:hover::before, .object:focus-visible::before { opacity: 1; filter: brightness(1.28) saturate(1.13) }
 .object span { position: absolute; z-index: 1; display: none; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: #201912; font: 13px ui-monospace,monospace; border: 1px solid #eabb77; padding: 6px 8px; white-space: nowrap; pointer-events: none }
 .object:hover span, .object:focus-visible span { display: block }
+.planter { top: 68.4%; left: 64%; width: 8.6%; transform-origin: 50% 90%; transition: transform .17s ease, filter .17s ease }
+.planter::before { display: none }
+.planter:hover, .planter:focus-visible { transform: translateY(-3px) rotate(-2deg); filter: brightness(1.15) }
+@media (prefers-reduced-motion: reduce) { .planter { transition: none } }
 .monitor { top: 28%; left: 33%; width: 32.8%; height: 41%; --position: 49.1% 47.46%; --size: 304.88% 243.90%; --cut: polygon(2% 11%,6% 2%,85% 0,93% 5%,96% 24%,100% 31%,99% 74%,92% 88%,77% 90%,77% 99%,19% 99%,18% 90%,0 88%) }
 .camera { top: 60%; left: 18%; width: 17.5%; height: 18%; --position: 21.82% 73.17%; --size: 571.43% 555.56%; --cut: polygon(3% 30%,22% 20%,46% 19%,51% 2%,66% 3%,73% 18%,94% 15%,100% 27%,98% 80%,85% 94%,10% 96%,0 85%) }
 .headphones { top: 34%; left: 66.8%; width: 15%; height: 24.7%; --position: 78.59% 45.15%; --size: 666.67% 404.86%; --cut: polygon(0 65%,10% 37%,12% 23%,26% 9%,47% 0,67% 2%,84% 15%,95% 36%,99% 74%,95% 88%,80% 98%,63% 97%,55% 82%,56% 62%,82% 45%,81% 30%,67% 15%,48% 12%,30% 23%,20% 43%,36% 48%,43% 73%,36% 96%,16% 96%,5% 85%) }
