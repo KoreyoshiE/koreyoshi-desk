@@ -25,6 +25,13 @@ let owner = false;
 let layer = 0;
 let index = 0;
 const embedded = window.parent !== window && ["localhost", "127.0.0.1"].includes(location.hostname);
+const inline = new URLSearchParams(location.search).get("presentation") === "inline";
+document.body.classList.toggle("inline-closet", inline);
+if (inline) window.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !viewer.open && !listening.open) {
+    window.parent.postMessage("release-closet", location.origin);
+  }
+});
 
 function render() {
   world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.scale})`;

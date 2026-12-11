@@ -27,6 +27,131 @@ function showProjects() {
 search.addEventListener("input", showProjects);
 sort.addEventListener("change", showProjects);
 showProjects();
+
+const gallery = document.querySelector("#inline-closet");
+const canvasToggle = document.querySelector("[data-canvas-toggle]");
+function setCanvasActive(active) {
+  gallery.classList.toggle("engaged", active);
+  gallery.tabIndex = active ? 0 : -1;
+  canvasToggle.setAttribute("aria-pressed", String(active));
+  canvasToggle.textContent = active ? "Release canvas" : "Explore canvas";
+}
+canvasToggle.onclick = () => setCanvasActive(!gallery.classList.contains("engaged"));
+window.addEventListener("message", event => {
+  if (event.source === gallery.contentWindow && event.origin === location.origin && event.data === "release-closet") {
+    setCanvasActive(false);
+    canvasToggle.focus();
+  }
+});
+document.querySelector("[data-canvas-fullscreen]").onclick = async () => {
+  try {
+    await gallery.requestFullscreen();
+    setCanvasActive(true);
+  } catch {
+    location.assign("closet/");
+  }
+};
+
+const playlist = JSON.parse(document.querySelector("#site-playlist").textContent);
+const nativeAudio = document.querySelector("#site-audio");
+const record = document.querySelector("#site-record");
+const sound = document.querySelector("#site-listening");
+const play = document.querySelector("#player-play");
+const mute = document.querySelector("#player-mute");
+const volume = document.querySelector("#player-volume");
+const title = document.querySelector("#player-title");
+const official = document.querySelector("#site-record-link");
+const playerFrame = document.querySelector("#site-record-embed");
+const bar = document.querySelector(".player-bar");
+let current = 0;
+let volumeFade = 0;
+function preference(key) {
+  try { return localStorage.getItem("desk-" + key); } catch { return null; }
+}
+function store(key, value) {
+  try { localStorage.setItem("desk-" + key, String(value)); } catch {}
+}
+volume.value = preference("volume") ?? ".08";
+nativeAudio.volume = Number(volume.value);
+nativeAudio.muted = preference("mute") === "true";
+mute.setAttribute("aria-pressed", String(nativeAudio.muted));
+record.replaceChildren(...playlist.map((track, i) => new Option(track.title + " / " + track.artist, i)));
+
+function choose(index) {
+  current = (index + playlist.length) % playlist.length;
+  const track = playlist[current];
+  const media = track.audio ? new URL("assets/" + track.audio, document.baseURI).href : null;
+  if (media !== nativeAudio.getAttribute("src")) {
+    nativeAudio.pause();
+    if (media) nativeAudio.src = media;
+    else nativeAudio.removeAttribute("src");
+  }
+  record.value = current;
+  title.textContent = track.title;
+  document.querySelector("#site-record-info").textContent = [track.artist, track.album].filter(Boolean).join(" · ");
+  official.href = track.video ? "https://www.youtube.com/watch?v=" + track.video : (track.url || "#");
+  official.hidden = !(track.video || track.url);
+  playerFrame.replaceChildren();
+  play.textContent = "▶";
+  play.setAttribute("aria-label", "Play");
+}
+
+function startNative() {
+  cancelAnimationFrame(volumeFade);
+  const initial = Number(volume.value);
+  nativeAudio.volume = 0;
+  nativeAudio.play().then(() => {
+    const start = performance.now();
+    function fade(frame) {
+      const fraction = Math.min(1, Math.max(0, (frame - start) / 580));
+      nativeAudio.volume = initial * fraction;
+      if (fraction < 1 && !nativeAudio.paused) volumeFade = requestAnimationFrame(fade);
+    }
+    volumeFade = requestAnimationFrame(fade);
+  }).catch(() => { nativeAudio.volume = initial; });
+}
+
+function playSelection() {
+  const track = playlist[current];
+  if (track.audio) {
+    if (nativeAudio.paused) startNative();
+    else nativeAudio.pause();
+  } else {
+    if (!sound.open) sound.showModal();
+    if (track.video && !playerFrame.firstChild) {
+      const frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + track.video;
+      frame.title = track.title + " official player";
+      frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+      playerFrame.append(frame);
+    }
+  }
+}
+for (const button of document.querySelectorAll("[data-player-open]")) button.onclick = () => sound.showModal();
+record.onchange = () => choose(Number(record.value));
+play.onclick = playSelection;
+document.querySelector("#player-next").onclick = () => choose(current + 1);
+document.querySelector("#start-exploring").addEventListener("click", () => {
+  if (current === 0 && nativeAudio.paused && !nativeAudio.muted) startNative();
+}, {once:true});
+volume.oninput = () => {
+  cancelAnimationFrame(volumeFade);
+  nativeAudio.volume = Number(volume.value);
+  store("volume", volume.value);
+};
+mute.onclick = () => {
+  nativeAudio.muted = !nativeAudio.muted;
+  mute.setAttribute("aria-pressed", String(nativeAudio.muted));
+  mute.setAttribute("aria-label", nativeAudio.muted ? "Unmute" : "Mute");
+  store("mute", nativeAudio.muted);
+};
+for (const event of ["playing", "pause", "ended"]) nativeAudio.addEventListener(event, () => {
+  const playing = !nativeAudio.paused && !nativeAudio.ended;
+  bar.classList.toggle("playing", playing);
+  play.textContent = playing ? "Ⅱ" : "▶";
+  play.setAttribute("aria-label", playing ? "Pause" : "Play");
+});
+choose(0);
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;

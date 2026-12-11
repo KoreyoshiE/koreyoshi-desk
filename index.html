@@ -4,36 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Han Che’s pixel-art desk and film photography archive.">
-<title>My Desk · Koreyoshi</title>
+<title>My Website · Koreyoshi</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=19f02e58ec42">
+<link rel="stylesheet" href="style.css?v=64786ec8de85">
 </head>
 <body class="desk">
 <a class="skip" href="#main">Skip to content</a>
 <header class="spaces">
 <a class="brand" href="index.html">Koreyoshi<span> / Han Che</span></a>
-<nav aria-label="Spaces"><a aria-current="page" href="index.html">My Desk</a><a href="closet/">My Closet</a></nav>
-<button class="nav-projects" data-open="projects">Projects ↗</button>
+<nav aria-label="Spaces"><a href="#desk">Explore</a><a href="#selected">Projects</a><a href="#photography">Photography</a></nav>
+<a class="nav-projects" href="https://github.com/KoreyoshiE">GitHub ↗</a>
 </header>
 
-<main id="main" class="desk-main">
+<main id="main" class="home-main">
+
+<section id="explore" class="intro section">
+  <p class="eyebrow">MY WEBSITE</p>
+  <h1>Hi, I’m Han Che<span>.</span></h1>
+  <p>I study data science. Away from the keyboard, I’m usually looking for good light, new music or a better racing line.</p>
+  <a id="start-exploring" class="jump" href="#desk">Explore ↓</a>
+</section>
+<section class="section desk-section" id="desk" aria-labelledby="desk-title">
+  <div class="section-heading"><h2 id="desk-title">My Desk.</h2></div>
+  
 <figure class="desk-scene" aria-label="Interactive pixel-art work desk">
 <img src="assets/desk.webp" width="1536" height="1024" alt="A lamp-lit desk with a CRT monitor, film camera, headphones and a model robot by the window" fetchpriority="high">
 <button class="object monitor" data-open="projects" aria-label="Monitor, GitHub projects"><span>Projects</span></button>
-<a class="object camera" href="closet/" aria-label="Film camera, photography"><span>Photography</span></a>
-<a class="object headphones" href="closet/#listening" aria-label="Headphones, listening"><span>Listening</span></a>
+<a class="object camera" href="#photography" aria-label="Film camera, photography"><span>Photography</span></a>
+<button class="object headphones" data-player-open aria-label="Headphones, listening"><span>Listening</span></button>
 <button class="object model" data-open="model" aria-label="Robot, model shelf"><span>Model shelf</span></button>
 <button class="object planter" data-open="garden" aria-label="Cucumber planter"><img src="assets/planter.png" width="54" height="47" alt=""><span>Cucumber planter</span></button>
 </figure>
-<div class="desk-note"><p>Hi, I’m Han Che. I study data science and shoot film.</p><span>Explore the objects on my desk.</span></div>
-<nav class="object-links" aria-label="Desk objects"><button data-open="projects">Monitor</button><a href="closet/">Camera</a><a href="closet/#listening">Headphones</a><button data-open="model">Robot</button><button data-open="garden">Planter</button></nav>
+<nav class="object-links" aria-label="Desk objects"><button data-open="projects">Monitor</button><a href="#photography">Camera</a><button data-player-open>Headphones</button><button data-open="model">Robot</button><button data-open="garden">Planter</button></nav>
+</section>
+<section class="section" id="selected" aria-labelledby="selected-title">
+  <div class="section-heading"><h2 id="selected-title">Selected Projects.</h2>
+    <button class="jump minor" data-open="projects">All Projects ↗</button></div>
+  <div class="project-rail" aria-label="Selected project cards"><button class="project-card card-0" data-open="feature-0"><img src="assets/projects/ozone.webp" alt="Shanghai ozone model comparison from the research repository" loading="lazy" decoding="async"><span><small>Python</small><strong>Shanghai ozone research</strong><span>Weather patterns and machine learning for surface ozone.</span></span></button><button class="project-card card-1" data-open="feature-1"><img src="assets/projects/coverage.webp" alt="Station coverage figure from the public WDCGG project" loading="lazy" decoding="async"><span><small>Python</small><strong>WDCGG data pipeline</strong><span>Data collection, quality control and analysis for long-term observations.</span></span></button><button class="project-card card-2" data-open="feature-2"><span><small>Engineering</small><strong>Formula Racing steering wheel</strong><span>Steering-wheel design work for XJTLU Formula Racing.</span></span></button></div>
+  <dialog class="feature-dialog" id="feature-0" aria-labelledby="feature-title-0"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="feature-title-0">Shanghai ozone research</h2><img src="assets/projects/ozone.webp" alt="Shanghai ozone model comparison from the research repository" loading="lazy" decoding="async"><p>Weather patterns and machine learning for surface ozone.</p><a href="https://github.com/KoreyoshiE/shanghai-ozone-ml">View source on GitHub ↗</a></dialog><dialog class="feature-dialog" id="feature-1" aria-labelledby="feature-title-1"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="feature-title-1">WDCGG data pipeline</h2><img src="assets/projects/coverage.webp" alt="Station coverage figure from the public WDCGG project" loading="lazy" decoding="async"><p>Data collection, quality control and analysis for long-term observations.</p><a href="https://github.com/KoreyoshiE/wdcgg-data-pipeline">View source on GitHub ↗</a></dialog><dialog class="feature-dialog" id="feature-2" aria-labelledby="feature-title-2"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="feature-title-2">Formula Racing steering wheel</h2><p>Steering-wheel design work for XJTLU Formula Racing.</p><a href="https://github.com/KoreyoshiE/FSAE-2026-Steering-System">View source on GitHub ↗</a></dialog>
+</section>
+<section class="section" id="photography" aria-labelledby="photo-title">
+  <div class="section-heading"><div><h2 id="photo-title">My Closet.</h2>
+  <p>Photography · film, natural light and places in between.</p></div></div>
+  <div class="closet-embed">
+    <div class="embed-actions"><button type="button" data-canvas-toggle aria-pressed="false">Explore canvas</button>
+    <button type="button" data-canvas-fullscreen>Fullscreen ⤢</button>
+    <a href="closet/">Open gallery ↗</a></div>
+    <iframe id="inline-closet" title="My Closet interactive photography canvas"
+      src="closet/?presentation=inline" loading="lazy" tabindex="-1" allowfullscreen></iframe>
+  </div>
+</section>
+<section class="section interests" id="interests" aria-labelledby="interests-title">
+  <div class="section-heading"><h2 id="interests-title">Things I love.</h2></div>
+  <div class="interest-grid">
+    <article class="interest-band"><h3>Anime &amp; bands.</h3><p>Wakaba Mutsumi, MyGO!!!!!, Ave Mujica and Bocchi the Rock!</p>
+      <button data-open="garden">The cucumber planter ↗</button></article>
+    <article><h3>Music.</h3><p>YOASOBI, ZUTOMAYO, KAF and late-night listening.</p>
+      <button data-player-open>Browse records ↗</button></article>
+    <article><h3>Motorsport.</h3><p>Sim racing, iRacing and the Nordschleife.</p>
+      <button data-open="model">The model shelf ↗</button></article>
+    <article class="interest-film"><h3>Film cameras.</h3><p>Nikon Zf · Canon AE-1 · Mamiya RB67</p>
+      <a href="#photography">Photography ↑</a></article>
+  </div>
+</section>
+<footer class="section home-footer"><span>Han Che / Koreyoshi</span><a href="https://github.com/KoreyoshiE">GitHub ↗</a></footer>
+<section class="player-bar" aria-label="Music player">
+  <span class="player-disc" aria-hidden="true"></span><button id="player-title" data-player-open>Last Train</button>
+  <button type="button" id="player-play" aria-label="Play">▶</button>
+  <button type="button" id="player-next" aria-label="Next track">↠</button>
+  <button type="button" id="player-mute" aria-label="Mute" aria-pressed="false">♪</button>
+  <label class="player-volume"><span>Volume</span><input id="player-volume" type="range" min="0" max="1" step="0.01"></label>
+  <audio id="site-audio" preload="none"></audio>
+</section>
+<dialog id="site-listening" class="feature-dialog" aria-labelledby="site-listening-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="site-listening-title">Listening.</h2>
+  <label>Record <select id="site-record"></select></label><p id="site-record-info"></p>
+  <a id="site-record-link" rel="noopener" target="_blank" hidden>Official release ↗</a>
+  <div id="site-record-embed"></div>
+</dialog>
+<script type="application/json" id="site-playlist">[{"title": "Last Train", "artist": "Koreyoshi Desk instrumental", "album": "Desk soundtrack", "series": "In transit", "audio": "last-train.mp3"}, {"title": "Gunjou", "artist": "YOASOBI", "album": "THE BOOK", "series": "Beyond the city", "video": "Y4nEEZwckuU"}, {"title": "Byoushinwo Kamu", "artist": "ZUTOMAYO", "album": "Tadashii Itsuwari kara no Kishou", "series": "Cities after dusk", "video": "GJI4Gv7NbmE"}, {"title": "Mayoiuta", "artist": "MyGO!!!!!", "album": "Mayoiuta", "series": "Film-strip editions", "video": "w-Gvclnnfpc"}, {"title": "Sparkle (original version)", "artist": "RADWIMPS", "album": "Human Bloom", "series": "Snow and blue hour", "url": "https://radwimps.jp/news/8701/"}, {"title": "Kako wo Kurau", "artist": "KAF", "album": "", "series": "Gardens and windows", "url": "https://kamitsubaki.jp/news/2025/06/11/7570/"}]</script>
 <dialog id="projects" aria-labelledby="projects-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h1 id="projects-title">GitHub projects</h1>
 <div class="repo-controls"><label>Find a project <input id="project-search" type="search"></label>
 <label>Sort <select id="project-sort"><option value="featured">Featured first</option><option value="pushed">Recently updated</option><option value="name">Name</option></select></label></div>
 <p id="project-count" aria-live="polite">13 public repositories</p>
-<ul class="project-list"><li data-name="art-festival-2026" data-pushed="2026-05-27" data-featured="0"><a href="https://github.com/KoreyoshiE/art-festival-2026">art-festival-2026 ↗</a><small>Language unspecified · Archived · 0 stars · Updated 2026-05-27</small><p>Visual identity &amp; promotional materials for XJTLU XEC 2026 Art Festival</p></li><li data-name="cpp_learnjourney" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/CPP_LearnJourney">CPP_LearnJourney ↗</a><small>C++ · 0 stars · Updated 2026-10-01</small><p>Introductory C++ lab exercises.</p></li><li data-name="era5-som-weather-typing" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/ERA5-SOM-Weather-Typing">ERA5-SOM-Weather-Typing ↗</a><small>Python · Archived · 0 stars · Updated 2026-10-01</small><p>Earlier ERA5/SOM weather-typing workflow; current research in shanghai-ozone-ml.</p><small>era5, self-organizing-map, weather-typing</small></li><li data-name="fsae-2026-steering-system" data-pushed="2026-10-01" data-featured="1"><a href="https://github.com/KoreyoshiE/FSAE-2026-Steering-System">Formula Racing steering wheel ↗</a><small>Language unspecified · 0 stars · Updated 2026-10-01</small><p>Steering-wheel design PDF from the XJTLU Formula Racing 2026 project.</p><small>engineering-design, fsae, steering-wheel</small></li><li data-name="huawei-llm-agent-router" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/Huawei-LLM-Agent-Router">Huawei-LLM-Agent-Router ↗</a><small>Python · 0 stars · Updated 2026-10-01</small><p>Qwen3 prompt baselines for tool selection and evaluation in the Huawei LLM Agent Competition.</p><small>evaluation, llm-agents, python, qwen3, tool-calling</small></li><li data-name="koreyoshi-desk" data-pushed="2026-12-10" data-featured="0"><a href="https://github.com/KoreyoshiE/koreyoshi-desk">koreyoshi-desk ↗</a><small>JavaScript · 0 stars · Updated 2026-12-10</small><p>Koreyoshi&#x27;s pixel art desk and film photography</p></li><li data-name="koreyoshi-notes" data-pushed="2026-12-08" data-featured="0"><a href="https://github.com/KoreyoshiE/koreyoshi-notes">koreyoshi-notes ↗</a><small>HTML · 0 stars · Updated 2026-12-08</small><p>Koreyoshi&#x27;s personal notes on film, music and corners</p></li><li data-name="koreyoshie" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/KoreyoshiE">KoreyoshiE ↗</a><small>Language unspecified · 0 stars · Updated 2026-10-01</small><p>GitHub profile for Han, Data Science Undergraduate.</p></li><li data-name="koreyoshie.github.io" data-pushed="2026-10-23" data-featured="0"><a href="https://github.com/KoreyoshiE/koreyoshie.github.io">koreyoshie.github.io ↗</a><small>Astro · 0 stars · Updated 2026-10-23</small><p>Han Che — research, software and visual storytelling. Personal academic portfolio.</p><a class="demo-link" href="https://koreyoshie.github.io">Project site ↗</a></li><li data-name="networking-profile" data-pushed="2026-12-06" data-featured="0"><a href="https://github.com/KoreyoshiE/networking-profile">networking-profile ↗</a><small>JavaScript · 0 stars · Updated 2026-12-06</small><p>A small research and software profile for GitHub Pages</p></li><li data-name="omnistream-database-system" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/OmniStream-Database-System">OmniStream-Database-System ↗</a><small>PLpgSQL · 0 stars · Updated 2026-10-01</small><p>PostgreSQL coursework covering relational schema design, JSONB, analytical SQL and transactions.</p><small>database-design, jsonb, postgresql, sql</small></li><li data-name="shanghai-ozone-ml" data-pushed="2026-10-01" data-featured="1"><a href="https://github.com/KoreyoshiE/shanghai-ozone-ml">Shanghai ozone research ↗</a><small>Python · 0 stars · Updated 2026-10-01</small><p>Machine-learning analysis of Shanghai ozone pollution using ERA5 synoptic fields, SOM weather typing, LOYO Random Forest and SHAP.</p><small>air-quality, era5, machine-learning, python, random-forest, self-organizing-map, shap</small></li><li data-name="wdcgg-data-pipeline" data-pushed="2026-09-29" data-featured="1"><a href="https://github.com/KoreyoshiE/wdcgg-data-pipeline">WDCGG data pipeline ↗</a><small>Python · 0 stars · Updated 2026-09-29</small><p>Reproducible data acquisition, quality control and analysis pipeline for long-term WDCGG CO₂ and CH₄ observations.</p><small>atmospheric-data, python, quality-control, reproducible-research, research-software, time-series</small></li></ul><a href="https://github.com/KoreyoshiE">GitHub profile ↗</a></dialog>
+<ul class="project-list"><li data-name="art-festival-2026" data-pushed="2026-05-27" data-featured="0"><a href="https://github.com/KoreyoshiE/art-festival-2026">art-festival-2026 ↗</a><small>Language unspecified · Archived · 0 stars · Updated 2026-05-27</small><p>Visual identity &amp; promotional materials for XJTLU XEC 2026 Art Festival</p></li><li data-name="cpp_learnjourney" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/CPP_LearnJourney">CPP_LearnJourney ↗</a><small>C++ · 0 stars · Updated 2026-10-01</small><p>Introductory C++ lab exercises.</p></li><li data-name="era5-som-weather-typing" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/ERA5-SOM-Weather-Typing">ERA5-SOM-Weather-Typing ↗</a><small>Python · Archived · 0 stars · Updated 2026-10-01</small><p>Earlier ERA5/SOM weather-typing workflow; current research in shanghai-ozone-ml.</p><small>era5, self-organizing-map, weather-typing</small></li><li data-name="fsae-2026-steering-system" data-pushed="2026-10-01" data-featured="1"><a href="https://github.com/KoreyoshiE/FSAE-2026-Steering-System">Formula Racing steering wheel ↗</a><small>Language unspecified · 0 stars · Updated 2026-10-01</small><p>Steering-wheel design PDF from the XJTLU Formula Racing 2026 project.</p><small>engineering-design, fsae, steering-wheel</small></li><li data-name="huawei-llm-agent-router" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/Huawei-LLM-Agent-Router">Huawei-LLM-Agent-Router ↗</a><small>Python · 0 stars · Updated 2026-10-01</small><p>Qwen3 prompt baselines for tool selection and evaluation in the Huawei LLM Agent Competition.</p><small>evaluation, llm-agents, python, qwen3, tool-calling</small></li><li data-name="koreyoshi-desk" data-pushed="2026-12-10" data-featured="0"><a href="https://github.com/KoreyoshiE/koreyoshi-desk">koreyoshi-desk ↗</a><small>HTML · 0 stars · Updated 2026-12-10</small><p>Koreyoshi&#x27;s pixel art desk and film photography</p></li><li data-name="koreyoshi-notes" data-pushed="2026-12-08" data-featured="0"><a href="https://github.com/KoreyoshiE/koreyoshi-notes">koreyoshi-notes ↗</a><small>HTML · 0 stars · Updated 2026-12-08</small><p>Koreyoshi&#x27;s personal notes on film, music and corners</p></li><li data-name="koreyoshie" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/KoreyoshiE">KoreyoshiE ↗</a><small>Language unspecified · 0 stars · Updated 2026-10-01</small><p>GitHub profile for Han, Data Science Undergraduate.</p></li><li data-name="koreyoshie.github.io" data-pushed="2026-10-23" data-featured="0"><a href="https://github.com/KoreyoshiE/koreyoshie.github.io">koreyoshie.github.io ↗</a><small>Astro · 0 stars · Updated 2026-10-23</small><p>Han Che — research, software and visual storytelling. Personal academic portfolio.</p><a class="demo-link" href="https://koreyoshie.github.io">Project site ↗</a></li><li data-name="networking-profile" data-pushed="2026-12-06" data-featured="0"><a href="https://github.com/KoreyoshiE/networking-profile">networking-profile ↗</a><small>JavaScript · 0 stars · Updated 2026-12-06</small><p>A small research and software profile for GitHub Pages</p></li><li data-name="omnistream-database-system" data-pushed="2026-10-01" data-featured="0"><a href="https://github.com/KoreyoshiE/OmniStream-Database-System">OmniStream-Database-System ↗</a><small>PLpgSQL · 0 stars · Updated 2026-10-01</small><p>PostgreSQL coursework covering relational schema design, JSONB, analytical SQL and transactions.</p><small>database-design, jsonb, postgresql, sql</small></li><li data-name="shanghai-ozone-ml" data-pushed="2026-10-01" data-featured="1"><a href="https://github.com/KoreyoshiE/shanghai-ozone-ml">Shanghai ozone research ↗</a><small>Python · 0 stars · Updated 2026-10-01</small><p>Machine-learning analysis of Shanghai ozone pollution using ERA5 synoptic fields, SOM weather typing, LOYO Random Forest and SHAP.</p><small>air-quality, era5, machine-learning, python, random-forest, self-organizing-map, shap</small></li><li data-name="wdcgg-data-pipeline" data-pushed="2026-09-29" data-featured="1"><a href="https://github.com/KoreyoshiE/wdcgg-data-pipeline">WDCGG data pipeline ↗</a><small>Python · 0 stars · Updated 2026-09-29</small><p>Reproducible data acquisition, quality control and analysis pipeline for long-term WDCGG CO₂ and CH₄ observations.</p><small>atmospheric-data, python, quality-control, reproducible-research, research-software, time-series</small></li></ul><a href="https://github.com/KoreyoshiE">GitHub profile ↗</a></dialog>
 <dialog id="model" aria-labelledby="model-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h1 id="model-title">The model shelf</h1><p>I build Gundam models and collect 1:64 cars. Barbatos is a favourite.</p></dialog>
 <dialog id="garden" aria-labelledby="garden-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h1 id="garden-title">Cucumber planter</h1><p>A small nod to Mutsumi Wakaba’s gardening club in BanG Dream!</p><a href="https://anime.bang-dream.com/avemujica/character/mutsumi/">Mutsumi Wakaba ↗</a></dialog>
 </main>
-<script type="module" src="desk.js?v=7cb09bb02515"></script>
+<script type="module" src="desk.js?v=8ff468bb7260"></script>
 </body></html>
