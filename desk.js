@@ -152,7 +152,8 @@ for (const event of ["playing", "pause", "ended"]) nativeAudio.addEventListener(
   play.setAttribute("aria-label", playing ? "Pause" : "Play");
 });
 choose(0);
-for (const dialog of document.querySelectorAll("dialog")) {
+if (!nativeAudio.muted) startNative();
+for (const dialog of document.querySelectorAll("dialog:not(.project-detail)")) {
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
@@ -162,3 +163,96 @@ for (const dialog of document.querySelectorAll("dialog")) {
   });
 }
 
+
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const canAnimate = () => !motionPreference.matches && typeof Element.prototype.animate === "function";
+const panelEase = "cubic-bezier(.22,.72,.16,1)";
+
+function playEntrance() {
+  if (!canAnimate()) return;
+  for (const [i, el] of [...document.querySelector(".intro").children].entries()) {
+    el.animate([{ opacity: .15, transform: "translateY(18px)", filter: "blur(4px)" },
+                { opacity: 1, transform: "none", filter: "none" }],
+               { duration: 700, delay: i * 64, easing: panelEase, fill: "backwards" });
+  }
+  if (!("IntersectionObserver" in window)) return;
+  const sections = document.querySelectorAll("#desk, #selected, #photography, #interests");
+  const observer = new IntersectionObserver(items => {
+    for (const item of items) {
+      if (!item.isIntersecting) continue;
+      observer.unobserve(item.target);
+      if (!canAnimate()) continue;
+      const [head, content] = item.target.children;
+      head.animate([{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }],
+                   { duration: 510, easing: panelEase });
+      content.animate([{ opacity: .6, clipPath: "inset(0 0 12% 0 round 9px)", transform: "translateY(18px)" },
+                       { opacity: 1, clipPath: "inset(0 round 9px)", transform: "none" }],
+                      { duration: 640, delay: 55, easing: panelEase, fill: "backwards" });
+    }
+  }, { rootMargin: "0px 0px -55px", threshold: .10 });
+  for (const section of sections) observer.observe(section);
+}
+playEntrance();
+
+function flipFrom(rect, final) {
+  return {
+    transformOrigin: "0 0",
+    transform: "translate(" + (rect.x - final.x) + "px," + (rect.y - final.y) + "px) " +
+      "scale(" + (rect.width / final.width) + "," + (rect.height / final.height) + ")"
+  };
+}
+
+for (const card of document.querySelectorAll("[data-project-open]")) {
+  const dialog = document.getElementById(card.dataset.projectOpen);
+  const close = dialog.querySelector("form");
+  let phase = "";
+  const identity = { transformOrigin: "0 0", transform: "none" };
+
+  async function animatePanel(opening, cardRect) {
+    if (!canAnimate()) return;
+    phase = opening ? "in" : "out";
+    dialog.dataset.moving = phase;
+    const inverse = flipFrom(cardRect, dialog.getBoundingClientRect());
+    const animation = dialog.animate(opening ? [inverse, identity] : [identity, inverse],
+      { duration: opening ? 460 : 390, easing: panelEase });
+    try { await animation.finished; } catch {}
+    delete dialog.dataset.moving;
+    phase = "";
+  }
+
+  card.addEventListener("click", async () => {
+    if (dialog.open) return;
+    const start = card.getBoundingClientRect();
+    const rail = card.parentElement;
+    rail.dataset.returnScroll = rail.scrollLeft;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    await animatePanel(true, start);
+  });
+
+  async function closeProject(event) {
+    event.preventDefault();
+    if (phase === "out" || !dialog.open) return;
+    if (phase === "in") {
+      for (const active of dialog.getAnimations()) active.finish();
+      await Promise.resolve();
+    }
+    const rail = card.parentElement;
+    rail.scrollLeft = Number(rail.dataset.returnScroll);
+    if (!dialog.scrollTop) await animatePanel(false, card.getBoundingClientRect());
+    else {
+      dialog.scrollTop = 0;
+      await animatePanel(false, card.getBoundingClientRect());
+    }
+    dialog.close();
+    card.focus({preventScroll:true});
+  }
+  close.addEventListener("submit", closeProject);
+  dialog.addEventListener("cancel", closeProject);
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) closeProject(event);
+  });
+}

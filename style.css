@@ -192,3 +192,32 @@ html { scroll-behavior: smooth }
   .feature-dialog[open] { animation: none }
 }
 
+
+/* The final geometry remains in CSS; desk.js only animates between measured states. */
+html { scrollbar-gutter: stable; }
+.project-card { border-radius: 21px; grid-template-rows: minmax(245px, 1fr) auto; min-height: 365px; }
+.project-card img { height: 100%; max-height: 310px; }
+.project-detail[open] { animation: none; overflow-x: hidden; }
+.project-detail { width: min(860px, 92vw); border-radius: 22px; padding: clamp(17px, 3vw, 34px); }
+.project-detail-art { margin: 0 0 18px; background: #efe9dc; border-radius: 13px; overflow: hidden; }
+.project-detail-art img { max-height: 52vh; min-height: 90px; aspect-ratio: 2 / 1; object-fit: contain; }
+.project-detail h2 { font-size: clamp(1.5rem, 4vw, 3rem); margin: 0; }
+.project-detail .close { z-index: 2; }
+.project-detail::backdrop { background-color: #100d0bce; }
+.project-detail[data-moving] { overflow: hidden; pointer-events: none; }
+.project-detail[data-moving]::backdrop { animation: detail-dim 420ms ease-out both; }
+.project-detail[data-moving="out"]::backdrop { animation-direction: reverse; }
+@keyframes detail-dim { from { background-color: transparent } }
+.interest-grid article { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; }
+.interest-grid article > :not(.interest-photo):not(.interest-record) { z-index: 1; }
+.interest-grid .interest-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; transition: transform .55s ease; }
+.interest-grid article::after { content: ''; position: absolute; z-index: 0; inset: 0; background: linear-gradient(0deg,#201b17f7 5%,#201b17c7 38%,transparent 90%); }
+.interest-grid .interest-band .interest-photo { object-fit: contain; object-position: center 18%; padding: 12%; image-rendering: pixelated; }
+.interest-grid .interest-racing .interest-photo { object-position: center 18%; }
+.interest-grid article:hover .interest-photo { transform: scale(1.06); }
+.interest-grid article > a, .interest-grid article > button { margin-top: 4px; background: #292825cc; }
+.interest-record { position: absolute; top: -54%; right: -12%; width: 84%; aspect-ratio: 1; border-radius: 50%; opacity: .7; background: radial-gradient(circle,#fac590 0 2%,#ac6045 2% 23%,transparent 23%), repeating-radial-gradient(circle,#373531 0 2px,#211f20 3px 6px); }
+@media (prefers-reduced-motion: reduce) {
+  .project-detail[data-moving]::backdrop { animation: none; }
+  .interest-grid .interest-photo { transition: none; }
+}

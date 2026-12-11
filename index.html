@@ -6,7 +6,7 @@
 <meta name="description" content="Han Che’s pixel-art desk and film photography archive.">
 <title>My Website · Koreyoshi</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=64786ec8de85">
+<link rel="stylesheet" href="style.css?v=be494c1a944c">
 </head>
 <body class="desk">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,8 @@
 <section class="section" id="selected" aria-labelledby="selected-title">
   <div class="section-heading"><h2 id="selected-title">Selected Projects.</h2>
     <button class="jump minor" data-open="projects">All Projects ↗</button></div>
-  <div class="project-rail" aria-label="Selected project cards"><button class="project-card card-0" data-open="feature-0"><img src="assets/projects/ozone.webp" alt="Shanghai ozone model comparison from the research repository" loading="lazy" decoding="async"><span><small>Python</small><strong>Shanghai ozone research</strong><span>Weather patterns and machine learning for surface ozone.</span></span></button><button class="project-card card-1" data-open="feature-1"><img src="assets/projects/coverage.webp" alt="Station coverage figure from the public WDCGG project" loading="lazy" decoding="async"><span><small>Python</small><strong>WDCGG data pipeline</strong><span>Data collection, quality control and analysis for long-term observations.</span></span></button><button class="project-card card-2" data-open="feature-2"><span><small>Engineering</small><strong>Formula Racing steering wheel</strong><span>Steering-wheel design work for XJTLU Formula Racing.</span></span></button></div>
-  <dialog class="feature-dialog" id="feature-0" aria-labelledby="feature-title-0"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="feature-title-0">Shanghai ozone research</h2><img src="assets/projects/ozone.webp" alt="Shanghai ozone model comparison from the research repository" loading="lazy" decoding="async"><p>Weather patterns and machine learning for surface ozone.</p><a href="https://github.com/KoreyoshiE/shanghai-ozone-ml">View source on GitHub ↗</a></dialog><dialog class="feature-dialog" id="feature-1" aria-labelledby="feature-title-1"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="feature-title-1">WDCGG data pipeline</h2><img src="assets/projects/coverage.webp" alt="Station coverage figure from the public WDCGG project" loading="lazy" decoding="async"><p>Data collection, quality control and analysis for long-term observations.</p><a href="https://github.com/KoreyoshiE/wdcgg-data-pipeline">View source on GitHub ↗</a></dialog><dialog class="feature-dialog" id="feature-2" aria-labelledby="feature-title-2"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="feature-title-2">Formula Racing steering wheel</h2><p>Steering-wheel design work for XJTLU Formula Racing.</p><a href="https://github.com/KoreyoshiE/FSAE-2026-Steering-System">View source on GitHub ↗</a></dialog>
+  <div class="project-rail" aria-label="Selected project cards"><button class="project-card card-0" data-project-open="feature-0" aria-haspopup="dialog"><img src="assets/projects/ozone.webp" alt="Shanghai ozone model comparison from the research repository" loading="eager" decoding="async"><span><small>Python</small><strong>Shanghai ozone research</strong><span>Weather patterns and machine learning for surface ozone.</span></span></button><button class="project-card card-1" data-project-open="feature-1" aria-haspopup="dialog"><img src="assets/projects/coverage.webp" alt="Station coverage figure from the public WDCGG project" loading="eager" decoding="async"><span><small>Python</small><strong>WDCGG data pipeline</strong><span>Data collection, quality control and analysis for long-term observations.</span></span></button><button class="project-card card-2" data-project-open="feature-2" aria-haspopup="dialog"><img src="assets/projects/steering.webp" alt="Perspective view from the publicly released XJTLU Formula Racing steering-wheel drawing" loading="eager" decoding="async"><span><small>Engineering</small><strong>Formula Racing steering wheel</strong><span>Steering-wheel design work for XJTLU Formula Racing.</span></span></button></div>
+  <dialog class="feature-dialog project-detail" id="feature-0" aria-labelledby="feature-title-0"><form method="dialog"><button class="close" aria-label="Close">×</button></form><figure class="project-detail-art"><img src="assets/projects/ozone.webp" alt="Shanghai ozone model comparison from the research repository" loading="eager" decoding="async"></figure><h2 id="feature-title-0">Shanghai ozone research</h2><p>Weather patterns and machine learning for surface ozone.</p><a href="https://github.com/KoreyoshiE/shanghai-ozone-ml">View source on GitHub ↗</a></dialog><dialog class="feature-dialog project-detail" id="feature-1" aria-labelledby="feature-title-1"><form method="dialog"><button class="close" aria-label="Close">×</button></form><figure class="project-detail-art"><img src="assets/projects/coverage.webp" alt="Station coverage figure from the public WDCGG project" loading="eager" decoding="async"></figure><h2 id="feature-title-1">WDCGG data pipeline</h2><p>Data collection, quality control and analysis for long-term observations.</p><a href="https://github.com/KoreyoshiE/wdcgg-data-pipeline">View source on GitHub ↗</a></dialog><dialog class="feature-dialog project-detail" id="feature-2" aria-labelledby="feature-title-2"><form method="dialog"><button class="close" aria-label="Close">×</button></form><figure class="project-detail-art"><img src="assets/projects/steering.webp" alt="Perspective view from the publicly released XJTLU Formula Racing steering-wheel drawing" loading="eager" decoding="async"></figure><h2 id="feature-title-2">Formula Racing steering wheel</h2><p>Steering-wheel design work for XJTLU Formula Racing.</p><a href="https://github.com/KoreyoshiE/FSAE-2026-Steering-System">View source on GitHub ↗</a></dialog>
 </section>
 <section class="section" id="photography" aria-labelledby="photo-title">
   <div class="section-heading"><div><h2 id="photo-title">My Closet.</h2>
@@ -57,13 +57,13 @@
 <section class="section interests" id="interests" aria-labelledby="interests-title">
   <div class="section-heading"><h2 id="interests-title">Things I love.</h2></div>
   <div class="interest-grid">
-    <article class="interest-band"><h3>Anime &amp; bands.</h3><p>Wakaba Mutsumi, MyGO!!!!!, Ave Mujica and Bocchi the Rock!</p>
-      <button data-open="garden">The cucumber planter ↗</button></article>
-    <article><h3>Music.</h3><p>YOASOBI, ZUTOMAYO, KAF and late-night listening.</p>
+    <article class="interest-band"><img class="interest-photo" src="assets/planter.png" alt="" loading="lazy"><h3>Anime &amp; bands.</h3><p>Wakaba Mutsumi, MyGO!!!!!, Ave Mujica and Bocchi the Rock!</p>
+      <button data-open="garden">The cucumber planter ↗</button><a href="https://anime.bang-dream.com/avemujica/character/mutsumi/">Mutsumi Wakaba ↗</a></article>
+    <article class="interest-music"><span class="interest-record" aria-hidden="true"></span><h3>Music.</h3><p>YOASOBI, ZUTOMAYO, KAF and late-night listening.</p>
       <button data-player-open>Browse records ↗</button></article>
-    <article><h3>Motorsport.</h3><p>Sim racing, iRacing and the Nordschleife.</p>
+    <article class="interest-racing"><img class="interest-photo" src="assets/projects/steering.webp" alt="" loading="lazy"><h3>Motorsport.</h3><p>Sim racing, iRacing and the Nordschleife.</p>
       <button data-open="model">The model shelf ↗</button></article>
-    <article class="interest-film"><h3>Film cameras.</h3><p>Nikon Zf · Canon AE-1 · Mamiya RB67</p>
+    <article class="interest-film"><img class="interest-photo" src="assets/film/000041-540.webp" alt="" loading="lazy"><h3>Film cameras.</h3><p>Nikon Zf · Canon AE-1 · Mamiya RB67</p>
       <a href="#photography">Photography ↑</a></article>
   </div>
 </section>
@@ -91,5 +91,5 @@
 <dialog id="model" aria-labelledby="model-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h1 id="model-title">The model shelf</h1><p>I build Gundam models and collect 1:64 cars. Barbatos is a favourite.</p></dialog>
 <dialog id="garden" aria-labelledby="garden-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h1 id="garden-title">Cucumber planter</h1><p>A small nod to Mutsumi Wakaba’s gardening club in BanG Dream!</p><a href="https://anime.bang-dream.com/avemujica/character/mutsumi/">Mutsumi Wakaba ↗</a></dialog>
 </main>
-<script type="module" src="desk.js?v=8ff468bb7260"></script>
+<script type="module" src="desk.js?v=c3c404d9cd8f"></script>
 </body></html>
